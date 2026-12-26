@@ -1,5 +1,5 @@
 # Business transformation studies
-Each folder under projects runs independently on Windows with Python 3.12. Open Portfolio.html for demos, walkthroughs and executive briefs. See SOURCES.md for data limitations. Each study models a decision using historical or synthetic data.
+Each folder under projects runs independently on Windows with Python 3.12. [Open all five interactive demos](https://nv7777-svg.github.io/business-transformation-portfolio/) in your browser. Each study includes a narrated walkthrough and an executive brief. See SOURCES.md for data limitations. Each study models a decision using historical or synthetic data.
 
 ## Local run
 From a project folder in PowerShell

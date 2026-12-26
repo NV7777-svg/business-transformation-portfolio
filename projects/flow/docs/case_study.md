@@ -8,6 +8,6 @@ CSV → ordered item events → adjacent pairs and variants → routing shortlis
 
 
 
-B.F. van Dongen, [BPI Challenge 2019](https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1). Keep local pending license confirmation. Supply flow.zip from the challenge CSV link in logic.py.
+B.F. van Dongen, [BPI Challenge 2019](https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1). CC BY 4.0. Events were filtered, ordered and aggregated. Supply flow.zip from the challenge CSV link in logic.py.
 
 [Decision screen](../1400.png) · [Assumptions](../artifacts/assumptions.csv)
