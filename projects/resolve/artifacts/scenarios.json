@@ -1,0 +1,56 @@
+[
+  {
+    "name": "6-hour shift",
+    "overrides": {},
+    "metrics": {
+      "Open": 46,
+      "Within target %": 83.7,
+      "Age-first stops": 14,
+      "Nearest stops": 17,
+      "Released hours": 7.2,
+      "Potential USD": 86
+    }
+  },
+  {
+    "name": "4-hour shift",
+    "overrides": {
+      "shift_hours": 4
+    },
+    "metrics": {
+      "Open": 46,
+      "Within target %": 83.7,
+      "Age-first stops": 9,
+      "Nearest stops": 11,
+      "Released hours": 7.2,
+      "Potential USD": 86
+    }
+  },
+  {
+    "name": "Slow travel",
+    "overrides": {
+      "speed_kmh": 9
+    },
+    "metrics": {
+      "Open": 46,
+      "Within target %": 83.7,
+      "Age-first stops": 10,
+      "Nearest stops": 15,
+      "Released hours": 7.2,
+      "Potential USD": 86
+    }
+  },
+  {
+    "name": "8-hour shift",
+    "overrides": {
+      "shift_hours": 8
+    },
+    "metrics": {
+      "Open": 46,
+      "Within target %": 83.7,
+      "Age-first stops": 18,
+      "Nearest stops": 23,
+      "Released hours": 7.2,
+      "Potential USD": 86
+    }
+  }
+]

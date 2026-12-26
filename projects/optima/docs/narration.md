@@ -1,0 +1,3 @@
+# OPTIMA walkthrough
+
+How many people should cover each shift in Midtown? Optima uses fulfilled taxi trips to estimate hourly workload. The default flexible schedule cuts paid hours, but coverage drops by four percentage points. Select a zone and a shift to see where demand exceeds capacity. Now increase the reserve to thirty percent. In this replay, coverage reaches ninety eight point five five percent, slightly above the fixed schedule. The forecast comparison shows why the weekday hourly median remains our benchmark. Before changing staffing, I would test the reserve against another month and review the largest remaining gaps.

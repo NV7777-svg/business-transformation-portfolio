@@ -1,0 +1,12 @@
+{
+  "raw": 180,
+  "accepted": 180,
+  "rejected": 0,
+  "period": "January 2024 \u00b7 local clock",
+  "reason": "Invalid key, duplicate ID, invalid date or category",
+  "mode": "SYNTHETIC DEMO",
+  "sha256": {},
+  "utc": "2026-12-26T13:14:55.207206+00:00",
+  "source": "NYC Open Data https://data.cityofnewyork.us/api/views/erm2-nwe9",
+  "seconds": 0.17
+}

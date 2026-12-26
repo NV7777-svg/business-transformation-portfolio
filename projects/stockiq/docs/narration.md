@@ -1,0 +1,3 @@
+# STOCKIQ walkthrough
+
+How much cash would better product availability require? Stock IQ compares two order policies across one hundred products. In the November simulation, the proposed policy fills eighty seven percent of requested units, up from sixty nine percent. It also requires about thirty two thousand pounds more average inventory. Pick a product to trace the daily stock balance, then select an order date to see what arrived, sold, and remained. Try a lean buffer or a longer supplier lead time. The best forecast by error does not automatically produce the best service. Choose a fill target and cash limit together before changing orders.

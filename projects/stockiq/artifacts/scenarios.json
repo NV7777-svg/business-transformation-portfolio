@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Standard buffer",
+    "overrides": {},
+    "metrics": {
+      "Fixed fill %": 68.9,
+      "Proposed fill %": 87.39,
+      "Capital diff GBP": -32054,
+      "Carry diff GBP": -632,
+      "Service gate": "Pass"
+    }
+  },
+  {
+    "name": "Lean buffer",
+    "overrides": {
+      "safety_z": 0.5
+    },
+    "metrics": {
+      "Fixed fill %": 68.9,
+      "Proposed fill %": 80.32,
+      "Capital diff GBP": -23383,
+      "Carry diff GBP": -461,
+      "Service gate": "Pass"
+    }
+  },
+  {
+    "name": "High buffer",
+    "overrides": {
+      "safety_z": 2.5
+    },
+    "metrics": {
+      "Fixed fill %": 68.9,
+      "Proposed fill %": 90.55,
+      "Capital diff GBP": -39758,
+      "Carry diff GBP": -784,
+      "Service gate": "Pass"
+    }
+  },
+  {
+    "name": "7-day lead",
+    "overrides": {
+      "lead_days": 7
+    },
+    "metrics": {
+      "Fixed fill %": 71.39,
+      "Proposed fill %": 85.36,
+      "Capital diff GBP": -72317,
+      "Carry diff GBP": -1427,
+      "Service gate": "Pass"
+    }
+  }
+]

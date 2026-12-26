@@ -1,0 +1,7 @@
+parameter,base,min,max,status,updated
+response_pct,4,0,30,Illustrative,2026-12-26T13:12:06.017200+00:00
+reachable_pct,70,0,100,Illustrative,2026-12-26T13:12:06.017200+00:00
+margin_pct,35,0,100,Illustrative,2026-12-26T13:12:06.017200+00:00
+contact_gbp,1,0,10,Illustrative,2026-12-26T13:12:06.017200+00:00
+fixed_gbp,500,0,5000,Illustrative,2026-12-26T13:12:06.017200+00:00
+preventable_pct,5,0,50,Illustrative,2026-12-26T13:12:06.017200+00:00

@@ -1,0 +1,2 @@
+- Built a Python workforce planning application processing 784,299 accepted rows (historical data).
+- Tested workforce planning scenarios with reproducible decision exports. The default schedule lost 4.07 percentage points of modeled coverage.

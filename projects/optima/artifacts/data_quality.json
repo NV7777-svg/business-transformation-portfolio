@@ -1,0 +1,18 @@
+{
+  "raw": 790286,
+  "accepted": 784299,
+  "rejected": 5987,
+  "period": "Jan\u2013Mar 2024 \u00b7 test Mar 11\u201331",
+  "champion": "base",
+  "reason": "Two pickup zones only. Invalid duration, window, DST day or zone excluded",
+  "mode": "Historical data",
+  "sha256": {
+    "taxi_zone_lookup.csv": "1a99e105092230f8620f301edcca7f80d3080642ff404d28ed957d3fa222c8ed",
+    "yellow_tripdata_2024-01.parquet": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+    "yellow_tripdata_2024-02.parquet": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+    "yellow_tripdata_2024-03.parquet": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823"
+  },
+  "utc": "2026-12-26T13:06:15.820526+00:00",
+  "source": "NYC TLC https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page",
+  "seconds": 1.19
+}

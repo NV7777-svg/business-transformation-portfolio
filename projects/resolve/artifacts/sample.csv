@@ -1,0 +1,21 @@
+unique_key,complaint_type,zone,age_h,target,skill,reason,action
+43,Missed Collection,40.78 / -73.98,43.0,24,Collection,Routine,Proposed visit
+40,Missed Collection,40.76 / -74.0,41.0,24,Collection,Routine,Proposed visit
+37,Missed Collection,40.74 / -73.96,37.0,24,Collection,Routine,Proposed visit
+34,Missed Collection,40.72 / -73.98,35.0,24,Collection,Routine,Proposed visit
+31,Missed Collection,40.78 / -74.0,31.0,24,Collection,Routine,Proposed visit
+28,Missed Collection,40.76 / -73.96,29.0,24,Collection,Routine,Proposed visit
+25,Missed Collection,40.74 / -73.97,25.0,24,Collection,Routine,Proposed visit
+44,Illegal Dumping,40.73 / -73.98,45.0,48,Street,Routine,Capacity review
+45,Dirty Conditions,40.76 / -73.97,45.0,48,Street,Routine,Proposed visit
+42,Dirty Conditions,40.74 / -73.99,43.0,48,Street,Routine,Capacity review
+41,Illegal Dumping,40.8 / -74.0,41.0,48,Street,Routine,Capacity review
+38,Illegal Dumping,40.78 / -73.96,39.0,48,Street,Routine,Capacity review
+39,Dirty Conditions,40.72 / -73.96,39.0,48,Street,Routine,Capacity review
+36,Dirty Conditions,40.79 / -73.97,37.0,48,Street,Routine,Capacity review
+35,Illegal Dumping,40.75 / -73.97,35.0,48,Street,Routine,Proposed visit
+32,Illegal Dumping,40.74 / -73.99,33.0,48,Street,Routine,Capacity review
+33,Dirty Conditions,40.77 / -73.98,33.0,48,Street,Routine,Capacity review
+30,Dirty Conditions,40.75 / -74.0,31.0,48,Street,Routine,Proposed visit
+29,Illegal Dumping,40.8 / -73.96,29.0,48,Street,Routine,Capacity review
+26,Illegal Dumping,40.78 / -73.97,27.0,48,Street,Routine,Capacity review

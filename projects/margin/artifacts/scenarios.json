@@ -1,0 +1,56 @@
+[
+  {
+    "name": "4 pp uplift",
+    "overrides": {},
+    "metrics": {
+      "Gross GBP": 20108979,
+      "Credits GBP": -726519,
+      "Net GBP": 19382460,
+      "Modeled sales GBP": 11419,
+      "Contribution GBP": 2902,
+      "Credit exposure GBP": 36326
+    }
+  },
+  {
+    "name": "No response",
+    "overrides": {
+      "response_pct": 0
+    },
+    "metrics": {
+      "Gross GBP": 20108979,
+      "Credits GBP": -726519,
+      "Net GBP": 19382460,
+      "Modeled sales GBP": 0,
+      "Contribution GBP": -1094,
+      "Credit exposure GBP": 36326
+    }
+  },
+  {
+    "name": "1 pp uplift",
+    "overrides": {
+      "response_pct": 1
+    },
+    "metrics": {
+      "Gross GBP": 20108979,
+      "Credits GBP": -726519,
+      "Net GBP": 19382460,
+      "Modeled sales GBP": 2855,
+      "Contribution GBP": -95,
+      "Credit exposure GBP": 36326
+    }
+  },
+  {
+    "name": "6 pp uplift",
+    "overrides": {
+      "response_pct": 6
+    },
+    "metrics": {
+      "Gross GBP": 20108979,
+      "Credits GBP": -726519,
+      "Net GBP": 19382460,
+      "Modeled sales GBP": 17129,
+      "Contribution GBP": 4901,
+      "Credit exposure GBP": 36326
+    }
+  }
+]

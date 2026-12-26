@@ -1,0 +1,3 @@
+# RESOLVE walkthrough
+
+What can two service crews finish before their shifts end? Resolve uses synthetic requests to demonstrate the decision. Both crews prioritize overdue work within their skills. The map compares oldest first with nearest first, using rounded locations and a shared depot. Under a six hour shift, proximity routing fits seventeen visits compared with fourteen. Select a shorter shift or slower travel to see how many requests stay in the queue. Gray points show queued locations, and the numbered stops show visit order. A dispatcher still reviews missing locations, possible duplicates, and unassigned requests before authorizing any visit.

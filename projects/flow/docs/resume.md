@@ -1,0 +1,2 @@
+- Built a Python receipt screening application processing 1,595,826 accepted rows (historical data).
+- Tested receipt screening scenarios with reproducible decision exports. 78,191 user-recorded receipts on strict paths qualify for review.

@@ -1,0 +1,2 @@
+- Built a Python campaign selection application processing 1,067,371 accepted rows (historical data).
+- Tested campaign selection scenarios with reproducible decision exports. The 90-day rule achieved 71.86% precision on 5,224 known buyers.

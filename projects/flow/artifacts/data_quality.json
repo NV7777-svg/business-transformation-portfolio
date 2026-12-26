@@ -1,0 +1,15 @@
+{
+  "raw": 1595923,
+  "rejected": 97,
+  "accepted": 1595826,
+  "cases": 251734,
+  "period": "2017\u20132019 event window",
+  "reason": "Outside window or incomplete event key",
+  "mode": "Historical data",
+  "sha256": {
+    "flow.zip": "372b5a15c30f4a21b370db25b1912cc60ad1104d4198cfd34f8aecb2f4c2425a"
+  },
+  "utc": "2026-12-26T13:03:16.081791+00:00",
+  "source": "B.F. van Dongen, BPI Challenge 2019 \u2022 https://icpmconference.org/wp-content/uploads/BPIChallenge2019CSV.zip",
+  "seconds": 7.98
+}

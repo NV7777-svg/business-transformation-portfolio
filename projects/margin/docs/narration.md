@@ -1,0 +1,3 @@
+# MARGIN walkthrough
+
+Would a win back campaign earn enough to pay for itself? Margin identified eight hundred forty nine buyers who last ordered between ninety and one hundred seventy nine days before the cutoff. The contribution bridge shows exactly where sales become profit after merchandise, contact and setup costs. At four points of incremental response, the campaign could contribute about twenty nine hundred pounds. At one point, it loses money. Use the cohort view to see which buyers returned on their own. The practical next step is a randomized offer with a control group, so we can measure what the campaign actually adds.

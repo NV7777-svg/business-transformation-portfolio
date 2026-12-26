@@ -1,0 +1,8 @@
+parameter,base,min,max,status,updated
+speed_kmh,18,5,40,Illustrative,2026-12-26T13:14:55.207206+00:00
+shift_hours,6,1,10,Illustrative,2026-12-26T13:14:55.207206+00:00
+job_min,35,10,90,Illustrative,2026-12-26T13:14:55.207206+00:00
+adoption_pct,60,0,100,Illustrative,2026-12-26T13:14:55.207206+00:00
+review_min,2,0,8,Illustrative,2026-12-26T13:14:55.207206+00:00
+hour_usd,30,0,100,Illustrative,2026-12-26T13:14:55.207206+00:00
+realization_pct,40,0,100,Illustrative,2026-12-26T13:14:55.207206+00:00

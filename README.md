@@ -1,0 +1,40 @@
+# Business transformation studies
+Each folder under projects runs independently on Windows with Python 3.12. Open Portfolio.html for demos, walkthroughs and executive briefs. See SOURCES.md for data limitations. Each study models a decision using historical or synthetic data.
+
+## Local run
+From a project folder in PowerShell
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe core.py run-all --mode fixture
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe core.py serve
+```
+
+Open http://127.0.0.1:8765 and stop with Ctrl+C. Use one server at a time or specify --port. Each fixture is synthetic. After downloading the named files to data, substitute the following before serving.
+
+```powershell
+.\.venv\Scripts\python.exe core.py run-all --mode real --source data
+.\.venv\Scripts\python.exe qa.py
+```
+
+The optional QA command uses visible Google Chrome on port 8765 with the server stopped. It writes screenshots of the current run. Never distribute a run directory or a browser capture containing private information.
+
+## Audit trail
+current.txt identifies the last successful runs directory. Each build writes a new snapshot. data_quality.json contains source hashes and row counts. evaluation.json holds default estimates. assumptions.csv contains numeric limits. decision_mart.parquet and named CSV tables hold dashboard outputs. brief.md is a local preview. Inspect failure.log on errors. Retry after fixing inputs. No scheduler is installed. Use the same named files and verify checksums to replay a snapshot.
+
+The UI filters one table at a time. Summary figures cover the entire analyzed population. CSV exports include all matching rows of the selected view, across all 50-row pages. Changes to assumptions do not overwrite the default run. Flag for review appends a local review request, never executes an operational action.
+
+## BI import
+Use Get Data → Parquet on decision_mart.parquet. Import other tables independently at their stated grain. Never join rollups to each other on nonunique labels. Add a calendar using CALENDARAUTO() only when a typed date is present and relate its unique date to a date-only fact key. Verify totals against evaluation.json before sharing. No PBIX was produced.
+
+## Studies
+- [FLOW](projects/flow/README.md) · invoice review
+- [OPTIMA](projects/optima/README.md) · shift coverage
+- [MARGIN](projects/margin/README.md) · retention economics
+- [STOCKIQ](projects/stockiq/README.md) · replenishment
+- [RESOLVE](projects/resolve/README.md) · synthetic dispatch
+
+Open Portfolio.html for the screenshot gallery. Each application includes python acquire.py for the historical source, subject to access. Check SOURCES.md before using real mode.
+

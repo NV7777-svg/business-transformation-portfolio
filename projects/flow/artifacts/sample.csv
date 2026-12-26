@@ -1,0 +1,13 @@
+decision,category,items,user_receipts,median_days,p90_days
+Control review,"3-way match, invoice before GR",85501,79039.0,81.6771,128.2188
+Propose routing,"3-way match, invoice before GR",74570,74570.0,69.4854,122.5917
+Open / uncertain,"3-way match, invoice before GR",47312,25306.0,22.4556,71.5556
+Open / uncertain,Consignment,14498,0.0,19.9312,48.6787
+Check repeats,"3-way match, invoice before GR",13627,21687.0,98.1222,203.0813
+Open / uncertain,"3-way match, invoice after GR",5506,1105.0,0.0497,86.1003
+Propose routing,"3-way match, invoice after GR",3621,3621.0,76.184,113.8472
+Control review,"3-way match, invoice after GR",3404,3243.0,78.3486,125.5576
+Check repeats,"3-way match, invoice after GR",2651,10044.0,99.0285,317.3701
+Open / uncertain,2-way match,741,370.0,15.5639,102.8743
+Check repeats,2-way match,188,191.0,125.4819,265.4
+Control review,2-way match,115,112.0,28.3604,169.5558

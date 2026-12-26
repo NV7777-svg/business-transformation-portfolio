@@ -1,0 +1,44 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Vince Nguyen | Operations studies</title>
+<style>
+@font-face{font-family:Inter;src:url(selected/Inter_400Regular.ttf)}@font-face{font-family:Space;src:url(selected/SpaceGrotesk_700Bold.ttf)}
+*{box-sizing:border-box}body{margin:auto;max-width:1500px;padding:0 5vw;background:#f8f8f4;color:#11241f;font:16px/1.55 Inter,sans-serif}header,nav,footer,.actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px}header{justify-content:space-between;padding:24px 0;border-bottom:1px solid #becac1}strong,h1{font-family:Space,sans-serif}strong{font-size:23px}button,a{font:inherit;color:#12392f;cursor:pointer;text-underline-offset:5px}button{border:0;background:none;padding:10px 0}nav button{border-bottom:2px solid transparent}nav button[aria-pressed=true]{border-color:#225c49;font-weight:bold}main{display:grid;grid-template-columns:1fr 1.35fr;gap:5%;align-items:center;padding:clamp(32px,8vh,90px) 0}h1{font-size:clamp(40px,4.6vw,76px);line-height:1.04;letter-spacing:-.055em;margin:12px 0 24px}small{font-size:15px;color:#225c49}ul{padding-left:20px;margin-bottom:30px}li{margin:10px 0}li::marker{color:#225c49}#demo{background:#12392f;color:white;padding:12px 18px;border-radius:4px;text-decoration:none}#image{display:block;overflow:hidden;border-radius:12px;background:#11241f}img{width:100%;display:block;aspect-ratio:16/9;object-fit:contain}footer{border-top:1px solid #becac1;padding:18px 0;font-size:14px}#next{margin-left:auto} :focus-visible{outline:3px solid #225c49;outline-offset:4px}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:28px}header,nav,.actions,footer{gap:12px}nav{width:100%;justify-content:space-between;font-size:14px}#image{grid-row:1}#next{margin:0}}
+@media(prefers-reduced-motion:no-preference){button,a{transition:transform 120ms}button:active,a:active{transform:scale(.98)}}
+</style>
+<header><strong>Vince Nguyen</strong><nav aria-label="Operations studies"></nav></header>
+<main><section aria-live=polite><small></small><h1></h1><div id=copy></div><div class=actions><a id=demo>Open demo ↗</a><a id=video>Watch with narration</a><a id=brief>Executive PDF</a></div></section><a id=image><img alt=""></a></main>
+<footer><a id=phone>Phone preview</a><a id=csv>Sample CSV</a><a id=guide>Local setup</a><button id=next></button></footer>
+<script>
+const studies=[
+['Flow','Procurement','Invoice routing','Of 251,734 purchase order items, 78,191 met the routing rule. The next step is to time a supervised sample and verify that every approval stays in place.','#ff845e'],
+['Optima','Workforce planning','Staffing without losing coverage','The default schedule saved 115,764 modeled hours but lost 4.07 points of coverage. A 30% reserve restored coverage in the replay.','#79d3fa'],
+['Margin','Retail','Will a win-back offer pay off?','Target 849 buyers last active 90–179 days ago. Test whether a four-point response lift earns £2,902 after costs.','#bcb0ff'],
+['StockIQ','Supply chain','Stock versus service','The simulation raised fill from 68.90% to 87.39%. It also tied up £32,054 more in inventory.','#d4df78'],
+['Resolve','Field service · Synthetic demo','Dispatch priorities','Prioritize overdue work, then choose the nearest stop. Two crews fit 17 visits instead of 14, leaving 29 requests for review.','#61dec0']]
+const $=s=>document.querySelector(s)
+function show(i){
+ const [name,area,title,copy,color]=studies[i],dir='projects/'+name.toLowerCase()+'/'
+ document.body.style.setProperty('--ink',color)
+ $('small').textContent=area
+ $('h1').textContent=title
+ const list=document.createElement('ul')
+ for(const text of copy.split(/(?<=\.)\s+/)){
+  const li=document.createElement('li');li.textContent=text.trim();list.append(li)
+ }
+ $('#copy').replaceChildren(list)
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)$('img').animate([{opacity:.25,transform:'scale(1.04)'},{opacity:1,transform:'none'}],{duration:400,easing:'cubic-bezier(.22,.8,.2,1)'})
+ $('img').alt=name+' cover. Open the demo.'
+ $('img').src=dir+'Cover.'+(['margin','stockiq'].includes(name.toLowerCase())?'jpg':'webp'); $('#image').href=dir+'Demo.html'
+ $('#phone').href=dir+'390.png'
+ $('#csv').href=dir+'artifacts/sample.csv'
+ $('#guide').href=dir+'docs/runbook.md'
+ $('#brief').href=dir+'Executive.pdf'; document.getElementById('demo').href=dir+'Demo.html'; document.getElementById('video').href=dir+'Walkthrough.mp4'
+ document.querySelectorAll('nav button').forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
+ let next=(i+1)%studies.length
+ $('#next').textContent=studies[next][0]+' →'
+ $('#next').onclick=()=>show(next)
+}
+studies.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>show(i);$('nav').append(b)})
+show(0)
+</script></html>
+

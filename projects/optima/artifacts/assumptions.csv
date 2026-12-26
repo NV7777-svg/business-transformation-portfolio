@@ -1,0 +1,7 @@
+parameter,base,min,max,status,updated
+hourly_usd,28,1,100,Illustrative,2026-12-26T13:06:15.820526+00:00
+utilization_pct,80,40,95,Illustrative,2026-12-26T13:06:15.820526+00:00
+buffer_min,4,0,20,Illustrative,2026-12-26T13:06:15.820526+00:00
+max_staff,300,1,500,Illustrative,2026-12-26T13:06:15.820526+00:00
+minimum,2,0,20,Illustrative,2026-12-26T13:06:15.820526+00:00
+reserve_pct,10,0,60,Illustrative,2026-12-26T13:06:15.820526+00:00

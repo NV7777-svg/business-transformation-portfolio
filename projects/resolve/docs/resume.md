@@ -1,0 +1,2 @@
+- Built a Python service triage application processing 180 accepted rows (synthetic demo).
+- Tested service triage scenarios with reproducible decision exports. Two synthetic crews fit 17 visits versus 14 under age-first dispatch.

@@ -1,0 +1,3 @@
+# FLOW walkthrough
+
+Which invoices can we route faster while preserving approvals? Flow reconstructs the sequence of events for each purchase order item. The pilot rules identified seventy eight thousand qualifying receipts. Select a path to see which recorded step had the longest wait. Elapsed time includes waiting, so the financial model uses separate assumptions about minutes of active work. Try the slow rollout. Annual benefit stays positive, but the first year falls below break even after setup. With zero adoption, support still costs three thousand euros. My recommendation is to time a supervised sample before funding the rollout.

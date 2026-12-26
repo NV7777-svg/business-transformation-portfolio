@@ -1,0 +1,20 @@
+{
+  "raw": 1067371,
+  "accepted": 1067371,
+  "rejected": 0,
+  "period": "2009-12-01 \u2013 2011-12-09",
+  "duplicate_like": 34337,
+  "missing_buyer": 243007,
+  "net_order": 480.36688320986116,
+  "known_buyers": 5224,
+  "precision": 0.7186081694402421,
+  "recall": 0.7948460508701473,
+  "base_rate": 0.5719754977029097,
+  "mode": "Historical data",
+  "sha256": {
+    "retail.zip": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb"
+  },
+  "utc": "2026-12-26T13:12:06.017200+00:00",
+  "source": "D. Chen \u2022 UCI Online Retail II \u2022 CC BY 4.0 https://doi.org/10.24432/C5CG6D",
+  "seconds": 19.97
+}

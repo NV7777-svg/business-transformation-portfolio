@@ -1,0 +1,16 @@
+{
+  "raw": 1067371,
+  "accepted": 1067371,
+  "rejected": 0,
+  "period": "2011 \u00b7 October validation \u00b7 November replay",
+  "duplicate_like": 34337,
+  "missing_buyer": 243007,
+  "series": 100,
+  "mode": "Historical data",
+  "sha256": {
+    "retail.zip": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb"
+  },
+  "utc": "2026-12-26T13:13:28.546492+00:00",
+  "source": "D. Chen \u2022 UCI Online Retail II \u2022 CC BY 4.0 https://doi.org/10.24432/C5CG6D",
+  "seconds": 15.29
+}

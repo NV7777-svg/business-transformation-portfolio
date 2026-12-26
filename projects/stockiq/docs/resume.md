@@ -1,0 +1,2 @@
+- Built a Python inventory policy application processing 1,067,371 accepted rows (historical data).
+- Tested inventory policy scenarios with reproducible decision exports. A 100-SKU simulation raised fill by 18.49 percentage points and required £32,054 more capital.

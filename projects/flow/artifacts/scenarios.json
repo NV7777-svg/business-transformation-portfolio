@@ -1,0 +1,61 @@
+[
+  {
+    "name": "65% adoption",
+    "overrides": {},
+    "metrics": {
+      "Eligible receipts": 78191,
+      "Baseline hours": 7819.1,
+      "Released hours": 3388.3,
+      "Net EUR / year": 64766,
+      "Payback months": 2.2,
+      "Break-even items": 3462,
+      "Year one ROI %": 351.8
+    }
+  },
+  {
+    "name": "Slow rollout",
+    "overrides": {
+      "adoption_pct": 25,
+      "review_min": 4
+    },
+    "metrics": {
+      "Eligible receipts": 78191,
+      "Baseline hours": 7819.1,
+      "Released hours": 651.6,
+      "Net EUR / year": 10032,
+      "Payback months": 14.4,
+      "Break-even items": 18001,
+      "Year one ROI %": -13.1
+    }
+  },
+  {
+    "name": "No adoption",
+    "overrides": {
+      "adoption_pct": 0
+    },
+    "metrics": {
+      "Eligible receipts": 78191,
+      "Baseline hours": 7819.1,
+      "Released hours": 0.0,
+      "Net EUR / year": -3000,
+      "Payback months": "\u2014",
+      "Break-even items": "\u2014",
+      "Year one ROI %": -100.0
+    }
+  },
+  {
+    "name": "90% adoption",
+    "overrides": {
+      "adoption_pct": 90
+    },
+    "metrics": {
+      "Eligible receipts": 78191,
+      "Baseline hours": 7819.1,
+      "Released hours": 4691.5,
+      "Net EUR / year": 90829,
+      "Payback months": 1.6,
+      "Break-even items": 2500,
+      "Year one ROI %": 525.5
+    }
+  }
+]

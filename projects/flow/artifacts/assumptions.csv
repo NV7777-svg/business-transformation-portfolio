@@ -1,0 +1,8 @@
+parameter,base,min,max,status,updated
+adoption_pct,65,0,100,Illustrative,2026-12-26T13:03:16.081791+00:00
+touch_min,6,0,60,Illustrative,2026-12-26T13:03:16.081791+00:00
+review_min,2,0,60,Illustrative,2026-12-26T13:03:16.081791+00:00
+eur_hour,40,0,200,Illustrative,2026-12-26T13:03:16.081791+00:00
+realization_pct,50,0,100,Illustrative,2026-12-26T13:03:16.081791+00:00
+support_eur,3000,0,100000,Illustrative,2026-12-26T13:03:16.081791+00:00
+setup_eur,12000,0,100000,Illustrative,2026-12-26T13:03:16.081791+00:00

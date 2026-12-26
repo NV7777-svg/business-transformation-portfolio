@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fff;--rule:#303236;--mute:#b5b9c0}
+body{margin:0;background:#0c0d10;color:#f7f7f8;font:15px/1.5 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1540px;margin:auto;padding:0 4.5vw 50px}
+header,nav,.tools,form,.line,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{min-height:76px;border-bottom:1px solid var(--rule)}
+#brand,h1{font-family:Impact,"Arial Narrow",sans-serif;text-transform:uppercase;font-weight:400}
+#brand{font-size:28px;color:var(--ink);letter-spacing:.035em;margin-right:15px}
+#stamp{font-size:14px;color:var(--mute)}
+button,input,summary{font:inherit;border:1px solid #414347;border-radius:5px;padding:9px 15px;background:#191b20;color:inherit}
+button,summary{cursor:pointer;font-weight:600}
+button:hover,summary:hover{border-color:var(--ink);background:#272a31}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+button:disabled{opacity:.5;cursor:default}
+#brief{margin-left:auto}
+.hero{display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:5%;padding:38px 0 30px}
+h1{font-size:clamp(36px,4vw,67px);line-height:1.05;margin:0 0 15px;letter-spacing:.008em}
+p{color:#c9cbd0;margin:0;max-width:55ch;font-size:17px}
+#comparison{padding:18px 24px;background:linear-gradient(110deg,color-mix(in srgb,var(--ink) 11%,#101115),#15161a);border-radius:8px;min-width:0}
+h2{font-weight:600;font-size:16px;margin:0 0 14px}
+.line{display:grid;grid-template-columns:32% 1fr auto;gap:10px;margin:9px 0;font-size:14px}
+.track{background:#ffffff18;height:9px;border-radius:2px}
+.fill{background:var(--ink);height:100%;border-radius:2px}
+small,label,footer,#count{color:var(--mute);font-size:14px}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(134px,1fr));padding:20px 0;gap:14px;border-block:1px solid var(--rule)}
+article{font-size:14px;color:var(--mute)}
+article b{color:#11241f;font-weight:600;display:block;font-size:clamp(20px,1.8vw,30px);letter-spacing:-.02em}
+summary{display:inline-block;margin:18px 0;background:none}
+summary:before{content:'+  ';color:var(--ink)}
+details[open] summary:before{content:'−  '}
+form{align-items:end;padding-bottom:22px}
+label input{display:block;width:155px;margin-top:5px;color:white}
+#apply,#csv{background:var(--ink);color:#101114;border-color:transparent}
+nav{border-bottom:1px solid var(--rule);gap:24px}
+nav button{background:none;color:var(--mute);padding:10px 0;border:0;border-bottom:3px solid transparent;border-radius:0}
+nav .on{color:#11241f;border-color:var(--ink)}
+.tools{margin:18px 0}#count{margin-right:auto}
+#filter{width:min(100%,285px)}
+#grid{overflow:auto;max-height:64vh;scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{border-bottom:1px solid #292b31;padding:12px 16px;white-space:nowrap}
+td.wrap{white-space:normal;min-width:260px}th{position:sticky;top:0;background:#202228;font-weight:600;color:#d2d4da;font-size:14px}
+tr:hover{background:#191c21}td.num{text-align:right}td button{padding:6px 10px;font-size:13px}
+footer{justify-content:end;margin-top:12px}
+#msg{color:var(--ink)}#health{max-width:760px;overflow-wrap:anywhere}
+svg{width:100%;display:block}#mode{font-size:13px;color:var(--ink);text-transform:uppercase;font-weight:600;letter-spacing:.08em;margin-bottom:10px}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:20px;padding:24px 0}#stamp{order:3;width:100%}header{gap:6px;padding:14px 0}#metrics{grid-template-columns:repeat(2,1fr)}#comparison{padding:16px}.line{font-size:13px;grid-template-columns:34% 1fr auto}nav{gap:4px 18px}p{font-size:16px}#filter{width:100%}.tools{gap:8px}#count{font-size:12px}button{padding:10px}th,td{padding:12px}form{gap:10px}label input{width:140px}}
+body{background:#0c0d10}
+.hero{padding:25px 0;gap:4%}
+.hero h1{font-size:clamp(32px,3.7vw,59px)}
+#comparison{padding:16px 22px}
+#policy,#presets,.row,.axis{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#policy{justify-content:space-between;padding-top:16px;border-top:1px solid var(--rule)}
+#policy strong{font-size:18px;font-weight:600}
+#presets{gap:6px}
+#presets button{padding:8px 12px;font-size:14px}
+#presets [aria-pressed=true]{background:var(--ink);color:#101114}
+#compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:16px 0 24px}
+#compare>div{border-left:2px solid var(--ink);padding:3px 16px}
+#compare b{color:var(--ink);font-size:clamp(20px,1.75vw,30px);font-weight:600}
+#compare span{font-size:18px;color:#d4d7de}
+#compare small{display:block}
+#focus{background:#15171b;border:1px solid #2b2e34;border-radius:8px;padding:20px 24px;margin-bottom:20px}
+#focus h2{margin:0;font-size:19px}
+.row{justify-content:space-between;margin-bottom:15px}
+select{padding:8px 12px;color:#11241f;background:#23262c;max-width:100%;font:inherit;border-radius:4px}
+#focus p{max-width:none;font-size:15px;margin-top:10px}
+#focus .accent,.accent{color:var(--ink)}
+#paper{display:none}
+.scroll{overflow:auto}
+#focus .lane{display:flex;align-items:stretch;gap:26px;margin:16px 0}
+.node{position:relative;display:flex;align-items:center;min-height:64px;border:1px solid #50535a;flex:1;padding:10px 12px;border-radius:5px;background:#202329}
+.node+.node:before{content:'→';position:absolute;left:-23px;color:var(--ink);font-size:18px}
+.node.hot{color:var(--ink);border-color:var(--ink)}
+.matrix{display:grid;gap:4px;min-width:630px}
+.matrix>*{padding:6px;text-align:center;font-size:13px}
+.matrix button{border:1px solid transparent;border-radius:3px}
+.matrix button:hover,.matrix button[aria-pressed=true]{border-color:white}
+.axis{justify-content:space-between;color:var(--mute);font-size:13px}
+#focus svg{max-height:235px}
+#focus .twocol{display:grid;grid-template-columns:1.55fr 1fr;gap:24px}
+#focus .keyline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+#focus .keyline b{font-weight:600}
+#focus h3{margin:0 0 8px;font-size:15px}
+#focus .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#focus .calendar button{border-radius:2px;padding:5px}
+#focus .calendar button:hover{border-color:var(--ink)}
+#metrics{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+#metrics b{font-size:20px}
+@media(max-width:920px){
+ #compare{grid-template-columns:1fr;gap:8px}
+ #compare>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between;padding:4px 10px}
+ #compare span{font-size:14px}
+ #compare small{max-width:45%;font-size:13px}
+ #focus .twocol{grid-template-columns:1fr}
+ #focus{padding:15px}
+ #focus .lane{flex-direction:column;gap:20px}
+ .node{min-height:40px}
+ .node+.node:before{content:'↓';top:-25px;left:50%}
+ #presets button{font-size:13px}
+ #pdf,#brief{font-size:13px;padding:8px}
+}
+@page{size:A4;margin:14mm}
+@media print{
+ #brand,#mode{color:#13465c!important}
+ :root{color-scheme:light;--mute:#363b44;--rule:#ccd0d3;--ink:#063e51!important}
+ body,main{margin:0;padding:0;background:white;color:#171b20;font-size:11pt}
+ main>*{display:none!important}
+ main header,main .hero,main #compare,main #paper{display:block!important}
+ header{padding-bottom:10pt;border-bottom:2pt solid #122533;min-height:0}
+ header button,#comparison{display:none!important}
+ #stamp{font-size:10pt}
+ .hero{padding:20pt 0 8pt}
+ .hero h1{font-family:Arial,sans-serif;font-size:27pt;font-weight:bold}
+ p,#paper p{font-size:11pt;line-height:1.42;max-width:none;color:#27313e;margin-bottom:10pt}
+ #compare>div{display:flex;align-items:center;justify-content:space-between;border:none;border-bottom:1px solid #d4d5d8;padding:6pt 0}
+ #compare span,#compare b{color:#192e43;font-size:13pt}
+ #compare small{font-size:11pt}
+ #paper h2{font-size:13pt;margin:13pt 0 4pt;color:#0d4e61}
+ #paper .refs{font-size:9pt;overflow-wrap:anywhere;color:#454d58}
+}
+.decision-points{padding:0;list-style:none;margin:12px 0;max-width:62ch}.decision-points li{display:grid;grid-template-columns:76px 1fr;gap:10px;border-top:1px solid var(--rule);padding:9px 0;color:#d8d9dd}.decision-points strong{text-transform:uppercase;letter-spacing:.06em;font-size:12px;color:var(--ink);padding-top:3px}.decision-points li:last-child span{color:#fff}.hero{position:relative}.hero:before{content:"";position:absolute;inset:0 45% 0 -5vw;background:radial-gradient(ellipse at 0% 40%,color-mix(in srgb,var(--ink) 9%,transparent),transparent 73%);pointer-events:none;z-index:-1}
+@media screen and (prefers-reduced-motion:no-preference){
+@keyframes enterPanel{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes revealLine{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes lightEdge{from{box-shadow:inset 3px 0 var(--ink)}to{box-shadow:inset 0 0 transparent}}
+#focus svg,.fill{animation:revealLine .6s cubic-bezier(.22,.75,.24,1) both}
+.decision-points li,#compare>div,.lane .node,.matrix,.calendar{animation:enterPanel .36s ease-out both}
+.decision-points li:nth-child(2),#compare>div:nth-child(2),.node:nth-child(2){animation-delay:45ms}
+.decision-points li:nth-child(3),#compare>div:nth-child(3),.node:nth-child(3){animation-delay:85ms}
+#presets button[aria-pressed=true]{animation:lightEdge .5s ease-out}
+button{transition:background-color .16s,border-color .16s,transform .16s}button:active{transform:translateY(1px)}
+}
+@media print{.decision-points li,.decision-points li:last-child span{color:#182739}.decision-points strong{color:#164759}.decision-points li:last-child{display:none}}
+@font-face{font-family:Inter;src:url(../../selected/Inter_400Regular.ttf)}
+@font-face{font-family:Space;src:url(../../selected/SpaceGrotesk_700Bold.ttf)}
+@media screen{
+:root{color-scheme:light;--mute:#435b51;--rule:#c6d2c9}
+body{background:#f8f8f4;color:#11241f;font:16px/1.55 Inter,Arial,sans-serif}
+main{max-width:1400px;padding-inline:5vw}
+#brand,h1,h2,#question{font-family:Space,Arial,sans-serif;text-transform:none;letter-spacing:-.04em}
+#brand{color:#12392f;text-decoration:none}
+#brand:before{content:'← ';font:20px Inter}
+.hero{padding:36px 0;gap:6%;grid-template-columns:1fr 1fr}
+.hero h1{font-size:clamp(38px,4.4vw,67px);line-height:1.04}
+#mode{font-size:14px;letter-spacing:0;text-transform:none}
+.hero:before{display:none}
+#comparison,#focus{background:#e8eee8;border:0;border-radius:12px;padding:24px}
+#comparison[hidden]{display:none}
+.hero:has(#comparison[hidden]){grid-template-columns:1fr}
+.hero:has(#comparison[hidden]) .decision-points{max-width:90ch}
+.decision-points li,.decision-points li:last-child span,p,#focus p,article b,#compare span{color:#11241f}
+.decision-points strong{font:700 14px Space;text-transform:none;letter-spacing:0}
+.decision-points li{padding:10px 0}
+button,input,select,summary,.node{background:white;color:#11241f;border-color:#b6c8bd;border-radius:4px}
+button:hover,summary:hover,tr:hover{background:#e8eee8}
+#presets [aria-pressed=true],#apply,#csv{background:#12392f;color:white}
+nav .on{color:#12392f}
+#comparison .track{background:#cbd8cf}
+#impact{margin:24px 0 0;font-size:16px;color:#225c49}
+#compare{gap:0;margin:12px 0 32px}
+#compare>div{padding:5px 18px}
+#compare b{font-family:Space;font-size:clamp(22px,2.2vw,32px)}
+#focus h2,#question{font-size:22px}
+#focus .node.hot{background:#12392f;color:white}
+#evidence{max-width:90ch;font-size:15px;margin:18px 0}
+th{background:#e8eee8;color:#12392f}td,th{border-color:var(--rule)}
+#focus .matrix button{color:#11241f}
+#focus .matrix button[aria-pressed=true]{outline:2px solid #12392f}
+#focus .calendar button[style]{color:white!important}
+#focus svg text{font-family:Inter}
+#focus svg text[fill="white"]{fill:white}
+#comparison svg rect{fill:#225c49}
+#comparison svg text{fill:#11241f}
+#comparison svg polyline{stroke:#11241f}
+#comparison select{color:#11241f!important;background:white!important}
+#focus .scroll{overflow:auto}
+@media(max-width:920px){.hero{grid-template-columns:1fr;gap:16px}#focus,#comparison{padding:16px}#compare>div{padding:6px 10px}#compare b{font-size:20px}#compare span{font-size:15px}}
+}
+@media print{#brand{color:#12392f;text-decoration:none}#impact,#evidence{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<header><a id="brand" href="../../Portfolio.html"></a><span id="stamp"></span><button id="brief">Brief ↓</button><button id="pdf" onclick="window.print()">Print / PDF</button></header>
+<div class="hero"><div><div id="mode"></div><h1 id="head"></h1><div id="note"></div></div><div id="comparison"></div></div>
+<div id="policy"><strong id="question"></strong><div id="presets"></div></div>
+<h2 id="impact"></h2><div id="compare" aria-live="polite"></div>
+<div id="focus"></div>
+<p id="evidence"></p><div id="paper"></div>
+<details><summary>Supporting figures</summary><section aria-label="Key figures"  id="metrics"></section>
+</details><details id="custom"><summary>Adjust assumptions</summary><form id="form"></form></details>
+<nav id="tabs" aria-label="Analysis views"></nav>
+<div class="tools"><input type="search" id="filter" aria-label="Search this table"><span id="count" aria-live="polite"></span><button id="reset">Reset all</button><button id="csv">Export CSV ↓</button></div>
+<div id="msg" role="status">Loading…</div><div id="grid" tabindex="0" role="region" aria-label="Results"></div>
+<footer id="pager"></footer>
+<details><summary>Source and data checks</summary><div id="health"></div></details>
+</main><script>
+const config={"heading": "Stock & service", "policies": "Fixed → Forecast orders", "question": "How much stock protects service?", "options": [["Standard buffer", {}], ["Lean buffer", {"safety_z": 0.5}], ["High buffer", {"safety_z": 2.5}], ["7-day lead", {"lead_days": 7}]], "chart": "November replenishment", "caption": ["The starting policy fills fewer than seven in ten units.", "A larger buffer improves service and absorbs cash.", "Trace stock, arrivals and risk for a single SKU.", "Change the item to inspect its replenishment calendar.", "A leaner buffer reduces cash tied up in stock.", "Lengthen the supplier lead time to seven days.", "Compare inventory policies and forecast accuracy.", "Choose a service floor and a cash limit together."], "points": ["How much working capital buys better availability?", "Replay each order policy against the same daily sales and supplier lead time."]}
+const portable=null
+let active=0
+function choice(parent,caption,options,callback){
+ const list=add(parent,'select')
+ list.setAttribute('aria-label',caption)
+ options.forEach((s,i)=>add(list,'option',s).value=i)
+ list.onchange=()=>callback(Number(list.value))
+ return list
+}
+function itemList(el,items){
+ for(const [key,value] of items){
+  let row=add(el,'div','','keyline')
+  add(row,'span',key)
+  add(row,'b',value)
+ }
+}
+function plot(el,markup,w=760,h=215,label=''){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 '+w+' '+h)
+ svg.setAttribute('role','img')
+ svg.setAttribute('aria-label',label)
+ svg.innerHTML=markup
+ el.append(svg)
+}
+function renderReview(v){
+ const t=data.tables,m=data.metrics,q=data.quality
+ const p=Object.fromEntries(Object.entries(data.params).map(([k,a])=>[k,Number(v[k]??a[0])]))
+ $('question').textContent=config.question
+ $('custom').hidden=!!portable
+ $('presets').replaceChildren()
+ config.options.forEach(([name,changes],i)=>{
+  const button=add($('presets'),'button',name)
+  button.setAttribute('aria-pressed',String(i===active))
+  button.onclick=()=>{active=i;load(changes)}
+ })
+ $('focus').replaceChildren()
+ const title=add($('focus'),'div','','row')
+ add(title,'h2',config.chart)
+ const {metrics,action,detail}=analysis(t,m,q,p,title,$('focus'))
+ $('compare').replaceChildren()
+ for(const [label,before,after] of metrics){
+  let div=add($('compare'),'div')
+  add(div,'small',label)
+  let values=add(div,'div')
+  add(values,'span',before+' → ')
+  add(values,'b',after)
+ }
+ $('compare').setAttribute('aria-label',config.policies)
+ const duplicates = ['Baseline hours','Annual net (€)','Fixed hours','Fixed cost ($)','Fixed coverage (%)','Proposed hours','Proposed cost ($)','Proposed cover (%)','Potential sales (£)','Potential net (£)','Fixed fill (%)','Proposed fill (%)','Capital released (£)','Extra capital (£)','Age-first stops','Nearest stops']
+ for(const metric of [...$('metrics').children])if(duplicates.includes(metric.firstChild.textContent))metric.remove()
+ const lead=$('note')
+ lead.replaceChildren()
+ const list=add(lead,'ul','','decision-points')
+ for(const [i,value] of [...config.points,action].entries()){
+  const row=add(list,'li')
+  add(row,'strong',['Problem','Solution','Decision'][i])
+  add(row,'span',value)
+ }
+ $('impact').textContent='Modeled impact · '+config.policies
+ $('evidence').textContent=detail
+ $('comparison').hidden=!!t.Targets
+ if(t.Targets) $('comparison').replaceChildren()
+ const paper=$('paper')
+ paper.replaceChildren()
+ for(let [h,value] of [['Decision',action],['Evidence',detail],['Scenario inputs',Object.entries(p).map(([k,value])=>(k==='minimum'&&t.Orders?'Minimum order':fields[k])+' '+fmt(value)).join('   ·   ')],['Limits',data.note]]){
+  add(paper,'h2',h);add(paper,'p',value)
+ }
+ add(paper,'p',fmt(q.accepted)+' rows used · '+fmt(q.rejected)+' excluded · '+q.utc.slice(0,10)+' · '+(q.mode.includes('SYNTHETIC')?'Synthetic example only':q.source),'refs')
+ $('mode').textContent=q.mode.includes('SYNTHETIC')?'Synthetic demo':q.mode
+ $('head').textContent=config.heading
+ if(t.Shifts) $('metrics').prepend(Object.assign(document.createElement('article'),{textContent:'Coverage check · '+(m['plan coverage %']>=m['fixed coverage %']?'Meets baseline':'Below baseline')}))
+ if(t.Frontier) $('metrics').prepend(Object.assign(document.createElement('article'),{textContent:'Service check · '+m['Service gate']}))
+ data.brief+='\n\n## Decision\n\n'+action+'\n\n'+detail
+ if(portable)$('stamp').textContent=q.period+'   ·   Offline scenarios'
+}
+
+
+function analysis(t,m,q,p,title,box){
+ const skus=[...new Set(t.Ledger.map(r=>r.sku))]
+ const wrap=add(box,'div','','twocol')
+ const left=add(wrap,'div'),right=add(wrap,'div'),info=add(box,'p')
+ function draw(index){
+  left.replaceChildren();right.replaceChildren()
+  let a=t.Ledger.filter(r=>r.sku===skus[index]),b=t.Fixed.filter(r=>r.sku===skus[index])
+  const peak=Math.max(...a.map(r=>r.end),...b.map(r=>r.end),1)
+  add(left,'h3','Closing units  /  Fixed in gray · proposed in green')
+  let svg='',x=i=>32+560*i/29,y=v=>163-v*140/peak
+  for(let k of [0,0.5,1])svg+='<path d="M32 '+y(k*peak)+'H600" stroke="#bac8bf"/><text x="0" y="'+(y(k*peak)+4)+'" fill="#12392f" font-size="13">'+fmt(k*peak,0)+'</text>'
+  for(let g of [b,a])svg+='<polyline points="'+g.map((r,i)=>x(i)+','+y(r.end)).join(' ')+'" stroke="'+(g===a?'#225c49':'#aaa')+'" stroke-width="3" fill="none"/>'
+  a.forEach((r,i)=>{if(r.at_risk)svg+='<circle cx="'+x(i)+'" cy="'+y(r.end)+'" r="4" fill="#ff986e"/>'})
+  plot(left,svg,610,180,'Fixed and proposed end-of-day inventory')
+  add(left,'small','Orange dots mark days when available units fall below stressed demand.')
+  add(right,'h3','Order days highlighted · November 2011')
+  const grid=add(right,'div','','calendar')
+  for(let d of ['M','T','W','T','F','S','S'])add(grid,'small',d)
+  add(grid,'span')
+  a.forEach((r,i)=>{
+   const b=add(grid,'button',i+1)
+   b.setAttribute('aria-label','November '+(i+1)+' · '+r.order+' ordered')
+   if(r.order)b.style.cssText='color:#101114;background:var(--ink)'
+   b.onclick=()=>{info.textContent='Nov '+(i+1)+'  ·  '+r.opening+' opening  +  '+r.arrivals+' received  −  '+r.sold+' sold  =  '+r.end+' remaining  ·  '+r.order+' ordered  ·  '+r.lost+' unfilled'}
+  })
+  grid.querySelector('button').click()
+ }
+ choice(title,'Select SKU',skus.map(s=>'SKU '+s),draw);draw(0)
+ const [a,b]=t.Frontier,c=t.Frontier.at(-1)
+ return {metrics:[['Fill rate',fmt(a.fill_pct)+'%',fmt(b.fill_pct)+'%'],['Average capital','£'+fmt(a.capital,0),'£'+fmt(b.capital,0)],['Orders',fmt(a.orders),fmt(b.orders)]],
+ action:b.fill_pct<a.fill_pct?'Hold the change. The proposed policy fails the baseline fill rate.':'Validate supplier terms and available cash before increasing the service target.',
+ detail:'The '+c.forecast.toLowerCase()+' challenger achieved '+fmt(c.fill_pct)+'% fill at £'+fmt(c.capital,0)+' average capital. Stress flags use October’s 90th percentile underforecast added to the next day’s forecast. They do not predict actual stockouts.'}
+}
+
+
+const $=id=>document.getElementById(id)
+function add(parent,tag,text='',cls=''){
+ const el=document.createElement(tag)
+ el.textContent=text
+ el.className=cls
+ parent.append(el)
+ return el
+}
+const fmt=(x,d=2)=>typeof x==='number'?x.toLocaleString('en-US',{maximumFractionDigits:d}):x??'—'
+let data,key,rows=[],cols=[],page=0,serial=0
+const fields={adoption_pct:'Adoption (%)',touch_min:'Manual minutes',review_min:'Review minutes',eur_hour:'Hourly cost (€)',realization_pct:'Realizable share (%)',support_eur:'Annual support (€)',setup_eur:'Setup (€)',hourly_usd:'Hourly cost ($)',utilization_pct:'Utilization (%)',buffer_min:'Buffer minutes',max_staff:'Staff limit',minimum:'Minimum staff',reserve_pct:'Reserve (%)',response_pct:'Extra response (pp)',reachable_pct:'Reach (%)',margin_pct:'Margin (%)',contact_gbp:'Per contact (£)',fixed_gbp:'Fixed cost (£)',preventable_pct:'Avoidable credits (%)',lead_days:'Lead time (days)',pack:'Pack size',safety_z:'Safety factor (z)',cost_pct:'Cost / price (%)',annual_carry_pct:'Annual carry (%)',order_gbp:'Per order (£)',start_days:'Opening days',speed_kmh:'Speed (km/h)',shift_hours:'Shift hours',job_min:'Visit minutes',hour_usd:'Hourly cost ($)'}
+const labels={unique_key:'Request',sku:'SKU',complaint_type:'Category',age_h:'Age (h)',target:'Target (h)',block:'Shift start',gap_min:'Uncovered min',gap_hours:'Gap (h)',gross:'Gross (£)',inactive_rate:'Inactive',ts:'Recorded',kind:'Type',user_receipts:'User receipts',pair:'Paired SKU',first:'First month',missing:'Staff shortfall',fixed:'Fixed',plan:'Proposed',price:'Price (£)',capital:'Capital (£)',holding:'Holding (£)',contribution:'Contribution (£)',lost_margin:'Lost margin (£)',stockout_days:'SKU-days out',km:'Distance (km)',id:'Item ID',WAPE:'WAPE',GBP:'Value (£)',p90_days:'90th percentile (days)',p90_h:'90th percentile (h)',median_h:'Median hours',slot:'Hour of week'}
+function bars(title,points,caption){
+ let box=$('comparison')
+ add(box,'h2',title)
+ let peak=title.startsWith('Fill rate')?100:Math.max(1,...points.map(p=>Math.abs(p[1])))
+ for(let [label,v,suffix] of points){
+  let row=add(box,'div','','line')
+  add(row,'span',label)
+  add(add(row,'div','','track'),'div','','fill').style.width=100*Math.abs(v)/peak+'%'
+  add(row,'b',suffix??fmt(v))
+ }
+ add(box,'small',caption)
+}
+
+function story(){
+ const t=data.tables,m=data.metrics,q=data.quality
+ const box=$('comparison')
+ box.replaceChildren()
+ let headline,body,series
+  headline='Stock & service'
+  const delta=m['Capital diff GBP']
+  body='The proposed policy '+(delta<0?'requires £'+fmt(-delta)+' more':'releases £'+fmt(delta))+' in average inventory capital. '+(m['Service gate']==='Pass'?'Fill meets or exceeds the fixed policy.':'Fill falls below the fixed policy or cannot be measured.')
+  bars('Fill rate and average stock value',t.Frontier.map(r=>[r.policy,r.fill_pct??0,(r.fill_pct==null?'—':fmt(r.fill_pct,1)+'%')+'  /  £'+fmt(r.capital,0)]),'November replay across '+q.series+' SKUs. Stock value is separate from carrying cost.')
+  series=['Fixed fill %','Proposed fill %','Capital diff GBP','Carry diff GBP']
+ $('head').textContent=headline
+ $('note').textContent=body
+ const names={'Net EUR / year':'Annual net (€)','Year one ROI %':'Year 1 ROI (%)','fixed hours':'Fixed hours','fixed USD':'Fixed cost ($)','fixed coverage %':'Fixed coverage (%)','plan hours':'Proposed hours','plan USD':'Proposed cost ($)','plan coverage %':'Proposed cover (%)','Peak gap min':'Peak gap (min)','Gross GBP':'Gross sales (£)','Net GBP':'Net sales (£)','Credits GBP':'Credits (£)','Modeled sales GBP':'Potential sales (£)','Contribution GBP':'Potential net (£)','Credit exposure GBP':'At-risk credits (£)','Fixed fill %':'Fixed fill (%)','Proposed fill %':'Proposed fill (%)','Capital diff GBP':'Capital released (£)','Carry diff GBP':'Holding cost saved (£)','Within target %':'Within target (%)','Potential USD':'Potential value ($)'}
+ $('metrics').replaceChildren()
+ for(const k of series||Object.keys(m)){
+  let label=names[k]||k,value=m[k]
+  if(k==='Capital diff GBP'&&value<0){label='Extra capital (£)';value=-value}
+  if(k==='Carry diff GBP'&&value<0){label='Extra holding cost (£)';value=-value}
+  let a=add($('metrics'),'article',label)
+  add(a,'b',fmt(value))
+ }
+}
+
+async function post(v){
+ if(portable)return portable[active]
+
+ const r=await fetch('/',{method:'POST',body:JSON.stringify(v),headers:{'Content-Type':'application/json'}})
+ if(!r.ok)throw Error()
+ return r.json()
+}
+async function load(v={}){
+ const request=++serial
+ $('msg').textContent='Calculating…'
+ $('brief').disabled=$('csv').disabled=true
+ try{
+  let response=await post(v)
+  if(request!==serial)return
+  data=response
+  const q=data.quality
+  document.title=data.title
+  document.body.style.setProperty('--ink',"#225c49")
+  $('brand').textContent=data.title.split(' / ')[0]
+  $('stamp').textContent=q.period
+  $('mode').textContent=q.mode.includes('SYNTHETIC')?'Synthetic demo':({FLOW:'Procurement  /  Annual scenario',MARGIN:'Retail  /  Retention test',OPTIMA:'Operations  /  Schedule simulation',STOCKIQ:'Inventory  /  Policy simulation',RESOLVE:'Service  /  Dispatch simulation'})[$('brand').textContent]
+  $('health').replaceChildren()
+  for(let s of [q.mode.includes('SYNTHETIC')?'Synthetic test records only':q.source,fmt(q.accepted)+' accepted out of '+fmt(q.raw)+' rows. '+fmt(q.rejected)+' excluded.',q.reason,data.note,'Built '+q.utc.slice(0,10)+' · '+q.seconds+' seconds'])if(s)add($('health'),'p',s)
+  $('form').replaceChildren()
+  for(let [k,[x,min,max]] of Object.entries(data.params)){
+   const label=k==='minimum'&&data.tables.Orders?'Minimum order':fields[k]
+   const i=add(add($('form'),'label',label),'input')
+   Object.assign(i,{name:k,type:'number',step:['pack','minimum','lead_days','max_staff'].includes(k)?1:'any',value:v[k]??x,min,max,required:true})
+  }
+  add($('form'),'button','Apply changes').id='apply'
+  $('tabs').replaceChildren()
+  const views={Bridge:'Revenue',Baskets:'Product pairs',Targets:'Service targets',Errors:'Forecast errors',Frontier:'Policy comparison',Variants:'Paths',Resources:'Event sources',Ledger:'Stock ledger',Fixed:'Fixed policy'}
+  for(const k of Object.keys(data.tables)){
+   const b=add($('tabs'),'button',views[k]||k)
+   b.dataset.key=k
+   b.onclick=()=>{key=k;$('filter').value='';show()}
+  }
+  story()
+  renderReview(v)
+  key=key||Object.keys(data.tables)[0]
+  show()
+  $('brief').disabled=false
+ }catch(e){$('msg').textContent='Calculation failed. Check the staff limits or restore the default settings. Any figures shown are from the previous run.'}
+}
+function display(k,v){
+ if(v==null)return '—'
+ if(k==='block')return String(v*4).padStart(2,'0')+':00'
+ if(k==='ts'&&typeof v==='number')return new Date(v).toISOString().slice(0,19).replace('T',' ')
+ if(['inactive_rate','confidence','support','support_later','confidence_later','WAPE'].includes(k))return fmt(v*100)+'%'
+ if(k.endsWith('_pct'))return fmt(v)+'%'
+ if(k==='zone'&&String(v).match(/nan|null|None/i))return 'Unknown'
+ if(typeof v==='boolean')return v?'Yes':'No'
+ return fmt(v)
+}
+function show(index=0){
+ if(!data||!key)return
+ page=index
+ for(const b of $('tabs').children){
+  const active=b.dataset.key===key
+  b.className=active?'on':''
+  b.setAttribute('aria-pressed',String(active))
+  if(active)$('filter').placeholder='Search '+b.textContent.toLowerCase()
+ }
+ const term=$('filter').value.toLowerCase().trim()
+ rows=data.tables[key].filter(r=>!term||Object.entries(r).some(([k,v])=>String(display(k,v)).toLowerCase().includes(term)||String(v).toLowerCase().includes(term)))
+ const start=page*50,end=Math.min(start+50,rows.length)
+ $('grid').replaceChildren()
+ $('pager').replaceChildren()
+ $('count').textContent=rows.length>50?(start+1)+'–'+end+' of '+fmt(rows.length):rows.length+' '+(rows.length===1?'row':'rows')
+ $('msg').textContent=rows.length?'':term?'No matches. Clear the search to see all rows.':'No records in this scenario.'
+ $('csv').disabled=!rows.length
+ if(!rows.length)return
+ cols=Object.keys(rows[0])
+ const review=!portable&&['Routing','Queue'].includes(key)
+ const t=add($('grid'),'table'),tr=add(t,'tr')
+ for(let k of cols){
+  const label=labels[k]||k.replaceAll('_',' ').replace(/^./,s=>s.toUpperCase())
+  const th=add(tr,'th',label)
+  th.scope='col'
+  if(typeof rows[0][k]==='number'&&!['ts','block'].includes(k))th.style.textAlign='right'
+ }
+ if(review)add(tr,'th','Review')
+ for(let r of rows.slice(start,end)){
+  let line=add(t,'tr')
+  for(let k of cols){
+   const value=display(k,r[k])
+   add(line,'td',value,typeof r[k]==='number'&&!['ts','block'].includes(k)?'num':String(value).length>38?'wrap':'')
+  }
+  if(review)add(add(line,'td'),'button','Flag for review').onclick=async e=>{
+   let b=e.target;b.disabled=true
+   try{await post({review:r});b.textContent='Logged'}catch{b.textContent='Retry';b.disabled=false}
+  }
+ }
+ if(rows.length>50)for(let diff of [-1,1]){
+  const b=add($('pager'),'button',diff<0?'Previous':'Next')
+  b.disabled=diff<0?!page:end===rows.length
+  b.onclick=()=>{show(page+diff);$('grid').scrollTop=0;$('grid').focus()}
+ }
+}
+function save(s,n){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([s]))
+ a.download=n
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('filter').oninput=()=>show()
+$('csv').onclick=()=>save([cols,...rows.map(r=>cols.map(c=>r[c]))].map(row=>row.map(x=>'"'+(typeof x==='string'&&/^[=+@\-]/.test(x)?"'"+x:String(x??'')).replaceAll('"','""')+'"').join(',')).join('\n'),key+'.csv')
+$('brief').onclick=()=>save(data.brief,'brief.txt')
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const v=Object.fromEntries(new FormData(e.target))
+ if(v.max_staff&&Number(v.minimum)>Number(v.max_staff)){
+  const i=$('form').elements.minimum
+  i.setCustomValidity('Minimum staffing exceeds the staff limit.')
+  i.reportValidity()
+  $('form').oninput=()=>i.setCustomValidity('')
+  return
+ }
+ active=-1;load(v)
+}
+$('reset').onclick=()=>{active=0;key=null;$('filter').value='';load()}
+load()
+</script></html>
