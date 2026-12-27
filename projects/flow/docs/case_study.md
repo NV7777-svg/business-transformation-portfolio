@@ -4,6 +4,6 @@ Procurement can screen invoice paths for a controlled pilot. The dominant path r
 
 CSV → ordered item events → adjacent pairs and variants → routing shortlist → modeled EUR. Source order resolves ties for display only. User prefix is a proxy. Missing clearing means uncertain completion. Never infer approval. Replaying one historical cohort at 65% adoption, six minutes less two minutes review, €40/h and 50% realization models €64,766 after €3,000 support. Verify routing eligibility and time in a supervised sample before investing €12,000.
 
-B.F. van Dongen, [BPI Challenge 2019](https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1). CC BY 4.0. Events were filtered, ordered and aggregated.
+B.F. van Dongen, [BPI Challenge 2019](https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/). CC BY 4.0. Events were filtered, ordered and aggregated.
 
 [Decision screen](../1400.png) · [Assumptions](../artifacts/assumptions.csv)

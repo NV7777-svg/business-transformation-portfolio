@@ -7,7 +7,7 @@ import pandas as pd
 
 title = "RESOLVE / Dispatch desk"
 color = "#61dec0"
-source = "NYC Open Data https://data.cityofnewyork.us/api/views/erm2-nwe9"
+source = "NYC Open Data https://www.nyc.gov/opendata/news/all-news/311-Service-Requests-Updates"
 files = ["requests.json"]
 note = "Crews, service targets and travel speeds are illustrative. Check possible duplicates individually before assigning work."
 params = dict(
