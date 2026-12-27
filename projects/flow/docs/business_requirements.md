@@ -2,7 +2,7 @@
 
 Compare released hours against support and setup costs before committing engineering effort.
 
-Current review relies on the historical or simulated baseline in the [case study](case_study.md). Proposed review follows this sequence.
+[Case study](case_study.md)
 
 Ordered events → Item variants → Control checks → Review groups
 
@@ -15,4 +15,4 @@ Ordered events → Item variants → Control checks → Review groups
 5. An analyst can export matching Routing rows. A filter with no matches disables export.
 6. An auditor can replay fixtures offline and match the decision file byte for byte.
 
-Use on loopback only. Keep local audit files out of releases.
+Run locally on loopback.

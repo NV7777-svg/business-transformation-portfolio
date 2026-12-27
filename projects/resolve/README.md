@@ -8,6 +8,6 @@ Two simulated crews fit 17 visits with proximity routing and 14 with age-first r
 
 ![Dispatch desk desktop view](1400.png)
 
-[Phone view](390.png) · [90-second demo](docs/demo_script.md) · [Calculation notes](docs/metric_registry.md)
+[Phone view](390.png) · [Guided exercise](docs/demo_script.md) · [Calculation notes](docs/metric_registry.md)
 
-[Walkthrough transcript](docs/narration.md)
+[Interactive demo](https://nv7777-svg.github.io/business-transformation-portfolio/projects/resolve/Demo.html) · [Narrated walkthrough](Walkthrough.mp4) · [Transcript](docs/narration.md)

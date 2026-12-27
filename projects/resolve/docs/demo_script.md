@@ -1,4 +1,4 @@
-# Dispatch desk · 90 seconds
+# Dispatch desk · Guided exercise
 
 0–15 s · Review late work before accepting a simulated route.
 

@@ -1,4 +1,4 @@
-# Shift coverage · 90 seconds
+# Shift coverage · Guided exercise
 
 0–15 s · Compare paid hours and uncovered work before approving any capacity change.
 

@@ -1,4 +1,4 @@
-# Replenishment · 90 seconds
+# Replenishment · Guided exercise
 
 0–15 s · Check whether fewer orders justify the additional working capital.
 

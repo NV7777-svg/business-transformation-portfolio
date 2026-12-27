@@ -1,4 +1,4 @@
-# Retention economics · 90 seconds
+# Retention economics · Guided exercise
 
 0–15 s · Size a randomized retention pilot and keep credits outside the campaign calculation.
 

@@ -1,4 +1,4 @@
-# Invoice review · 90 seconds
+# Invoice review · Guided exercise
 
 0–15 s · Compare released hours against support and setup costs before committing engineering effort.
 

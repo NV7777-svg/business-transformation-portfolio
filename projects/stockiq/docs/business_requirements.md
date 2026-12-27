@@ -2,7 +2,7 @@
 
 Check whether fewer orders justify the additional working capital.
 
-Current review relies on the historical or simulated baseline in the [case study](case_study.md). Proposed review follows this sequence.
+[Case study](case_study.md)
 
 Daily units → Rolling demand → Inventory position → Pack-rounded orders
 
@@ -15,4 +15,4 @@ Daily units → Rolling demand → Inventory position → Pack-rounded orders
 5. An analyst can export matching Orders rows. A filter with no matches disables export.
 6. An auditor can replay fixtures offline and match the decision file byte for byte.
 
-Use on loopback only. Keep local audit files out of releases.
+Run locally on loopback.

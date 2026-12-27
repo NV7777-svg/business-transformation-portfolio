@@ -8,6 +8,6 @@ Fill rose 18.49 percentage points while average capital increased £32,054. Chec
 
 ![Stock and service desktop view](1400.png)
 
-[Phone view](390.png) · [90-second demo](docs/demo_script.md) · [Calculation notes](docs/metric_registry.md)
+[Phone view](390.png) · [Guided exercise](docs/demo_script.md) · [Calculation notes](docs/metric_registry.md)
 
-[Walkthrough transcript](docs/narration.md)
+[Interactive demo](https://nv7777-svg.github.io/business-transformation-portfolio/projects/stockiq/Demo.html) · [Narrated walkthrough](Walkthrough.mp4) · [Transcript](docs/narration.md)

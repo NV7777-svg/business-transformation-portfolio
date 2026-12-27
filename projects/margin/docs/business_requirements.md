@@ -2,7 +2,7 @@
 
 Size a randomized retention pilot and keep credits outside the campaign calculation.
 
-Current review relies on the historical or simulated baseline in the [case study](case_study.md). Proposed review follows this sequence.
+[Case study](case_study.md)
 
 Signed lines → Buyer snapshot → Future inactivity → Campaign contribution
 
@@ -15,4 +15,4 @@ Signed lines → Buyer snapshot → Future inactivity → Campaign contribution
 5. An analyst can export matching Segments rows. A filter with no matches disables export.
 6. An auditor can replay fixtures offline and match the decision file byte for byte.
 
-Use on loopback only. Keep local audit files out of releases.
+Run locally on loopback.
