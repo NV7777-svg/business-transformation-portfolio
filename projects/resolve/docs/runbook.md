@@ -13,7 +13,7 @@ Open http://127.0.0.1:8765. The fixture is synthetic. Stop with Ctrl+C before ch
 
 ## Historical inputs
 
-The NYC API returned HTTP 403. Real mode requires authorized access. Review [data terms](sources_and_licenses.md) before downloading.
+The NYC API previously returned HTTP 403 but was accessed successfully on 2026-12-27. The loader downloads only the bounded DSNY Manhattan January 2024 cohort. Review [data terms](sources_and_licenses.md) before downloading. If the API denies access, stop and retain the previous successful snapshot.
 
 ```powershell
 .\.venv\Scripts\python.exe acquire.py

@@ -61,7 +61,9 @@ def build(f, out):
     for k in ["created_date", "closed_date"]:
         a[k] = pd.to_datetime(a[k], errors="coerce", format="mixed")
     bad = (
-        a.unique_key.isna()
+        ~a.agency.eq("DSNY")
+        | ~a.borough.eq("MANHATTAN")
+        | a.unique_key.isna()
         | a.unique_key.duplicated(keep="last")
         | a.complaint_type.isna()
         | ~a.created_date.between("2024-01-01", cut, inclusive="left")
@@ -102,7 +104,7 @@ def build(f, out):
         accepted=len(d),
         rejected=int(bad.sum()),
         period="January 2024 · local clock",
-        reason="Invalid key, duplicate ID, invalid date or category",
+        reason="Outside site scope, invalid key, duplicate ID, invalid date or category",
     )
 
 

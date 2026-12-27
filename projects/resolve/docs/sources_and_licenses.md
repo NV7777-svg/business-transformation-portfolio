@@ -2,6 +2,6 @@
 
 NYC Open Data https://data.cityofnewyork.us/api/views/erm2-nwe9
 
-Intended source only. All preview records were simulated locally after HTTP 403.
+Official bounded historical source accessed on 2026-12-27. Published previews remain simulated. The local loader selects only the fields necessary for analysis; keep source and precise location coordinates out of the repository and public CI. Review [NYC Open Data terms](https://opendata.cityofnewyork.us/overview/#termsofuse) before redistributing.
 
 [Input fingerprints](../artifacts/data_quality.json)

@@ -1,0 +1,43 @@
+name: Five-study fixture validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [flow, optima, margin, stockiq, resolve]
+    defaults:
+      run:
+        working-directory: projects/${{ matrix.study }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: projects/${{ matrix.study }}/requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - name: Run unit and pipeline regression tests
+        run: |
+          mkdir -p ci-results
+          python -m pytest -q --junitxml=ci-results/pytest.xml
+      - name: Run real CLI with synthetic fixture and audit outputs
+        run: |
+          python core.py run-all --mode fixture
+          python ../../tools/validate_fixture.py
+      - name: Publish validation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fixture-${{ matrix.study }}
+          path: projects/${{ matrix.study }}/ci-results/
+          retention-days: 14
+          if-no-files-found: warn

@@ -56,3 +56,13 @@ def test_refresh(tmp_path, monkeypatch):
     A.refresh(tmp_path)
     a = json.loads((tmp_path / "requests.json").read_text())
     assert len(a) == 180 and a[1]["status"] == "Closed"
+
+def test_scope_validation(tmp_path):
+    rows = L.fixture()
+    rows[0]["agency"] = "DOT"
+    rows[1]["borough"] = "QUEENS"
+    source = tmp_path / "source.json"
+    source.write_text(json.dumps(rows))
+    quality = L.build([source], tmp_path)
+    assert quality["raw"] == 180
+    assert quality["accepted"] == 178 and quality["rejected"] == 2

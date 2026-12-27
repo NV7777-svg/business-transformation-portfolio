@@ -1,6 +1,6 @@
 # RESOLVE
 
-**Synthetic demonstration only.** The [NYC 311 schema](https://data.cityofnewyork.us/api/views/erm2-nwe9) describes the target data. Local API request returned 403. No historical outcome has been measured. Confirm NYC terms before redistributing.
+**Published demonstration uses synthetic data.** Historical replay was validated locally on 2026-12-27 against the [NYC 311 source](https://data.cityofnewyork.us/api/views/erm2-nwe9); see [historical validation](evaluation.md#historical-source-replay). No actual dispatch efficiency or savings have been measured. Confirm NYC terms before redistributing.
 
 January 2024 DSNY Manhattan → latest unique key → modeled age targets → coarse duplicate review → two simulated crews. The loader refreshes the entire month, storing each extract so older records can change. Closure after February 1 remains open in the replay. Missing closure is censored. Missed collections have a modeled 24-hour target and other requests 48 hours. Mature open breaches count against service. Closure time includes waiting.
 

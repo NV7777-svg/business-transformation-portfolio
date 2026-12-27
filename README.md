@@ -38,3 +38,11 @@ Use Get Data → Parquet on decision_mart.parquet. Import other tables independe
 
 Run `python acquire.py` to fetch the historical inputs. RESOLVE uses synthetic requests because the NYC endpoint returned HTTP 403.
 
+
+## Continuous verification
+
+[![Five-study fixture validation](https://github.com/NV7777-svg/business-transformation-portfolio/actions/workflows/fixture-validation.yml/badge.svg)](https://github.com/NV7777-svg/business-transformation-portfolio/actions/workflows/fixture-validation.yml)
+
+GitHub Actions runs each study independently on Python 3.12 with its pinned dependencies, executes the unit and pipeline tests, builds the synthetic fixture through the CLI and validates row conservation, mode, assumption bounds, finite metrics and readable Parquet output. Each matrix job retains a JUnit report and synthetic validation summary for 14 days. Historical-source regression tests skip when the exact source snapshot is absent; green CI therefore verifies the synthetic fixture, not historical inputs or operational savings. No real source data or user reviews are uploaded.
+
+To repeat the output checks locally, run `python ../../tools/validate_fixture.py` from a study directory after the fixture build.
